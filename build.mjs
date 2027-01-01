@@ -6,7 +6,7 @@
 import { writeFileSync } from 'node:fs';
 
 const SITE = 'https://curriculum-licensing.vercel.app';
-const EMAIL = 'collins.ra@northeastern.edu';
+const LINKEDIN = 'https://www.linkedin.com/in/rn-collins/';
 const ALOHA = 'https://aloha-ai-consulting.vercel.app';
 const ALOHA_U = 'https://aloha-ai-consulting.vercel.app/learning/';
 
@@ -50,7 +50,7 @@ function head(title, desc, canonical) {
 <script>document.documentElement.className+=' js';</script>
 <link rel="stylesheet" href="/aloha-ds.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Service","serviceType":"Academic curriculum development and licensing","provider":{"@type":"Person","name":"RN Collins","jobTitle":"Curriculum architect and academic program developer"},"areaServed":"US","url":"${SITE}${canonical}","description":"${desc}","brand":{"@type":"Organization","name":"Rayven-Nikkita Collins LLC"}}
+{"@context":"https://schema.org","@type":"Service","serviceType":"Academic curriculum development and licensing","provider":{"@type":"Person","name":"RN Collins","jobTitle":"Curriculum architect and academic program developer"},"areaServed":"US","url":"${SITE}${canonical}","description":"${desc}","brand":{"@type":"Organization","name":"RN Collins"}}
 </script>
 <style>
   .hero{position:relative;overflow:hidden;background:var(--grad-hero);color:var(--cream);
@@ -149,14 +149,14 @@ function footer() {
           <li><a href="${ALOHA_U}" target="_blank" rel="noopener">Aloha AI Learning</a></li>
           <li><a href="/about">About RN Collins</a></li>
           <li><a href="https://www.linkedin.com/in/rn-collins" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="mailto:${EMAIL}?subject=Curriculum%20licensing%20inquiry">${EMAIL}</a></li>
+          <li><a href="${LINKEDIN}">LinkedIn</a></li>
           <li><a href="/privacy">Privacy</a></li>
           <li><a href="/terms">Terms</a></li>
         </ul>
       </div>
     </div>
     <p class="disc small">Institutions are responsible for their own academic approval, faculty assignment, student administration, and any accreditation implications. Certification mappings describe alignment only and do not guarantee that course completion alone confers any external certification.</p>
-    <p class="fine">RN Collins Curriculum &amp; Learning Systems · a line of Rayven-Nikkita Collins LLC · Cookieless · privacy-first · © 2026</p>
+    <p class="fine">RN Collins Curriculum &amp; Learning Systems · a line of RN Collins · Cookieless · privacy-first · © 2026</p>
   </div>
 </footer>
 ${scripts()}
@@ -721,7 +721,7 @@ page('request.html',
   'Request a proposal — License, customize, or commission curriculum | RN Collins Curriculum',
   'Request a licensing proposal, a customized institutional version, or a new curriculum-development engagement.',
   '/request',
-  `${pagehead('Request a proposal', 'License, customize, or commission', 'Tell me what you need. Selecting an option below opens an email with a prefilled subject — or write directly to ' + EMAIL + '.')}
+  `${pagehead('Request a proposal', 'License, customize, or commission', 'Tell me what you need. Pick an option below to open my LinkedIn, then send me a message there.')}
   <section class="section">
     <div class="wrap">
       <div class="sec-head reveal"><p class="eyebrow">Choose a starting point</p><h2 class="h2">What would you like to do?</h2></div>
@@ -734,10 +734,10 @@ page('request.html',
            ['Curriculum quality assurance','I would like a program or course quality review.'],
            ['Faculty or LMS implementation','I would like implementation, onboarding, or maintenance support.'],
            ['Something else','I have a different request about curriculum licensing or development.']]
-          .map(([t,body])=>`<a class="card card--hover reveal" href="mailto:${EMAIL}?subject=${encodeURIComponent('Curriculum inquiry — ' + t)}&body=${encodeURIComponent(body + '\n\nInstitution:\nProgram / course of interest:\nDelivery model (in-person / online / hybrid):\nTimeline:\n')}"><h3 style="font-size:var(--fs-h3)">${t}</h3><span class="go">Start an email →</span></a>`).join('\n')}
+          .map(([t,body])=>`<a class="card card--hover reveal" href="${LINKEDIN}"><h3 style="font-size:var(--fs-h3)">${t}</h3><span class="go">Message me on LinkedIn →</span></a>`).join('\n')}
       </div>
       <div class="card reveal" style="margin-top:var(--s6);background:var(--teal-l);border-color:#BADFD6">
-        <p style="margin:0">Prefer to write directly? <a href="mailto:${EMAIL}?subject=Curriculum%20licensing%20inquiry"><b>${EMAIL}</b></a></p>
+        <p style="margin:0">My LinkedIn: <a href="${LINKEDIN}"><b>linkedin.com/in/rn-collins</b></a></p>
       </div>
     </div>
   </section>
@@ -745,7 +745,7 @@ page('request.html',
     <div class="wrap" style="max-width:820px">
       <div class="reveal stack">
         <h2 class="h2">What to include</h2>
-        <p>Each option above opens an email with a prefilled subject and four prompts: institution, program or course of interest, delivery model, and timeline. Those four answers are what make a first reply useful rather than a request for more information. Where a decision date, an accreditation deadline, or a term start is driving the work, saying so at the outset changes what can realistically be proposed.</p>
+        <p>In your message, tell me four things: your institution, the program or course you want, how it will be taught, and your timeline. Those four answers are what make a first reply useful rather than a request for more information. Where a decision date, an accreditation deadline, or a term start is driving the work, saying so at the outset changes what can realistically be proposed.</p>
         <h2 class="h2">What comes back</h2>
         <p>A proposal identifies which of the three paths fits — licensing something that already exists, customizing it for your institution, or commissioning new development — together with scope, sequence, and the permitted-use model. Where an existing program can be adapted to your requirement, that is said plainly, because adapting is usually faster and less expensive than commissioning.</p>
         <h2 class="h2">If you are still deciding</h2>
@@ -760,7 +760,7 @@ page('privacy.html', 'Privacy — RN Collins Curriculum', 'Privacy notice for th
   `${pagehead('Privacy', 'Cookieless and privacy-first', '')}
   <section class="section"><div class="wrap" style="max-width:720px"><div class="stack">
     <p>This site is static and cookieless. It sets no tracking cookies and runs no third-party analytics.</p>
-    <p>Links that begin an email (for proposals or inquiries) open your own email client; no data is collected by this site in the process. If you email ${EMAIL}, your message is used only to respond to your inquiry.</p>
+    <p>Links for proposals or inquiries open my LinkedIn in your browser; no data is collected by this site in the process. If you message me there, your message is used only to respond to your inquiry.</p>
     <p>External links (for example to Aloha AI or LinkedIn) are governed by those sites' own policies.</p>
   </div></div></section>`
 );
@@ -769,7 +769,7 @@ page('terms.html', 'Terms — RN Collins Curriculum', 'Terms for the RN Collins 
   <section class="section"><div class="wrap" style="max-width:720px"><div class="stack">
     <p>This site presents curriculum available for institutional licensing and curriculum-development services. Descriptions are informational; final licensing rights, permitted uses, modifications, delivery terms, and support services are defined in the applicable agreement.</p>
     <p>Institutions are responsible for their own academic approval, faculty assignment, student administration, and any accreditation implications. Certification mappings describe alignment only and do not guarantee that course completion alone confers any external certification.</p>
-    <p>© 2026 Rayven-Nikkita Collins LLC. RN Collins Curriculum &amp; Learning Systems.</p>
+    <p>© 2026 RN Collins. RN Collins Curriculum &amp; Learning Systems.</p>
   </div></div></section>`
 );
 
