@@ -15,4 +15,4 @@ Pages are generated from `build.mjs` (shared head/nav/footer/scripts). To regene
 node build.mjs
 ```
 
-Static HTML deploys to Vercel from `main`. Contact: collins.ra@northeastern.edu
+Static HTML deploys to Vercel from `main`. LinkedIn: linkedin.com/in/rn-collins
